@@ -1,0 +1,7 @@
+month_2024,customers_served,saidi_without_pdkb_min,saidi_with_pdkb_min,saifi_without_pdkb_count,saifi_with_pdkb_count,energy_preserved_kwh,tariff_idr_per_kwh,revenue_preserved_idr,signed_ledger_note
+January,895550,25.00,13.74,1.44,0.55,0.000,0.00,0.00,Switching and jumper works (no insulator replacement outage avoided tally)
+February,895550,,14.00?,1.44,0.44,2797.180,1127.00,3152422.00,Outage avoided across 56 PDKB points
+March,900703,25.00,11.82,1.47,0.47,1354.424,1128.00,1527790.00,Energized feeder intervention
+April,903743,14.75,5.99,1.41,0.41,4659.513,1127.00,5251271.00,Energized feeder intervention
+May,905879,20.00,9.06,1.45,0.45,4004.384,1127.00,4512941.00,Energized feeder intervention
+June,908834,14.00,5.36,1.38,0.38,5417.696,1130.00,6121996.48,Peak month across 347 cumulative 6-month PDKB points

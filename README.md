@@ -1,0 +1,76 @@
+# 20 kV Power Grid PDKB Reliability & 600W Off-Grid Solar PV Engineering
+
+[![Power Grid & Solar PV Verification CI](https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/actions/workflows/ci.yml/badge.svg)](https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/actions/workflows/ci.yml)
+[![Interactive Explorer](https://img.shields.io/badge/Interactive_Explorer-oktafianbp.github.io-9A3412)](https://oktafianbp.github.io/#sim-power-pdkb)
+
+**Medium-Voltage Utility Reliability Modeling & Peer-Reviewed Off-Grid Solar PV Commissioning**  
+Author: **Oktafian Bayu Prakosa, S.T.** ([Live Portfolio & Explorer](https://oktafianbp.github.io/#sim-power-pdkb) · [LinkedIn](https://linkedin.com/in/oktafianbp))  
+References: **IEEE 1366** (`SAIDI/SAIFI`), **JUPAMU Vol. 1 No. 3 (May 2026)** DOI [`10.66031/jupamu.v1i3.297`](https://doi.org/10.66031/jupamu.v1i3.297)
+
+---
+
+## 1. PT PLN (Persero) 20 kV Distribution & PDKB Live-Line Reliability Study
+
+During field engineering duty at **PT PLN (Persero) UP3 Surakarta, ULP Kartasura** (`Oct 2024 - Nov 2024`), field inspections covered energized 20 kV distribution transformers, medium-voltage cables, `PMT` circuit breakers, `LBS/DS` switching gear, and protection relays under strict K3 protocols with **zero incidents** and **zero outages during PEPARNAS national standby**.
+
+Using the 3-phase energy conservation relation `E_safe = sqrt(3) * V * I * cos(phi) * t` (`20 kV` line-to-line, `PF 0.85`, `90 - 96 A` feeder load), the signed management-approved report evaluated **347 live-line (PDKB) maintenance jobs** across **895,550 - 908,834 customers**:
+
+* **Monthly SAIDI Reduction:** **`> 55%` average reduction** (peaking in June at `5.36` vs. `14.00 min/customer`)
+* **Monthly SAIFI Reduction:** **`68%` average reduction** (reaching `0.38` vs. `1.38 interruptions/customer` in June)
+* **Signed 6-Month Preserved Output:** **`18,143.197 kWh`** and **`Rp 20,566,420.53`** preserved over Jan-Jun 2024
+
+![20 kV Distribution SAIDI Comparison Chart](docs/saidi_comparison_2024.svg)
+
+*Interactive explorer:* [Inspect monthly SAIDI/SAIFI & Solar CAPEX interactively](https://oktafianbp.github.io/#sim-power-pdkb) · [Detailed K3 & dataset note](docs/20kv_switchgear_k3_sop_summary.md)
+
+---
+
+## 2. 600W Off-Grid LiFePO4 Solar PV Street Lighting (Peer-Reviewed JUPAMU 2026)
+
+Led a 5-member engineering team commissioning six **100 Wp (600 W total)** off-grid Solar PV + IoT street lights with **128-LED** fixtures, **LiFePO4** battery storage, and **LDR** dusk-to-dawn automation at RTH Cingkrang, Desa Wisata Tepus, Gunung Kidul (`Jan - Feb 2025`):
+
+| Geospatial Deployment Map (6 Poles) | Commissioned 600W Solar Street Light Pole |
+| :---: | :---: |
+| ![Geospatial Site Map of 6 Solar Poles](assets/p6_site_map_gunungkidul.jpg) | ![Commissioned Solar PV Pole and Engineering Team](assets/p7_commissioned_solar_pole.jpg) |
+
+| Metric | Solar PV + IoT System | Conventional Grid-Wired | Verified Outcome |
+| :--- | :--- | :--- | :--- |
+| **Capital Cost per Pole** | **Rp 253,000** | Rp 2,036,000 | **87.6% capital cost savings** across 6 poles |
+| **Autonomous Nightly Runtime** | **11 - 12 hrs/night** (LDR) | Grid-dependent | Zero monthly utility bill |
+| **Battery Reserve** | **20 - 36 hr LiFePO4** | None during outage | Continuous public illumination |
+| **Peer-Reviewed Publication** | JUPAMU Vol. 1 No. 3 (May 2026) | [Journal Article](https://jurnal.ihsancahayapustaka.id/index.php/jupamu/article/view/297) | DOI [`10.66031/jupamu.v1i3.297`](https://doi.org/10.66031/jupamu.v1i3.297) |
+
+---
+
+## 3. Repository Structure & Verification
+
+```text
+power-grid-pdkb-and-solar-pv-engineering/
+├── .github/workflows/ci.yml
+├── assets/
+│   ├── p6_site_map_gunungkidul.jpg
+│   └── p7_commissioned_solar_pole.jpg
+├── data/
+│   ├── jupamu_600w_solar_sizing.csv
+│   └── pln_up3_surakarta_pdkb_2024.csv
+├── docs/
+│   ├── 20kv_switchgear_k3_sop_summary.md
+│   └── saidi_comparison_2024.svg
+├── src/
+│   ├── ieee1366_pdkb_analyzer.py
+│   └── offgrid_pv_sizer.py
+├── tests/
+│   └── test_power_and_solar_metrics.py
+├── LICENSE
+└── README.md
+```
+
+Run automated verification locally:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Oktafian Bayu Prakosa, S.T.

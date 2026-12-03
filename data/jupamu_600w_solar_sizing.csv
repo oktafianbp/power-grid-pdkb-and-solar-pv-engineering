@@ -1,0 +1,2 @@
+system_name,pole_count,panel_wp_per_pole,total_pv_wp,battery_chemistry,nightly_runtime_hours,battery_reserve_hours,solar_capex_per_unit_idr,conventional_grid_capex_per_unit_idr,capex_reduction_pct,location,publication_doi
+600W Off-Grid Solar PV & IoT Street Lighting,6,100,600,LiFePO4,11-12,20-36,253000,2036000,87.6,"RTH Cingkrang, Desa Wisata Tepus, Gunung Kidul",10.66031/jupamu.v1i3.297
