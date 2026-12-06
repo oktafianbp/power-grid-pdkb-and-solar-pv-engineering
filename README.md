@@ -1,7 +1,13 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
+  <img alt="20 kV Power Grid PDKB Reliability & 600W Off-Grid Solar PV Suite" src="assets/header-light.svg" width="880">
+</picture>
+
 # 20 kV Power Grid PDKB Reliability & 600W Off-Grid Solar PV Engineering
 
 [![Power Grid & Solar PV Verification CI](https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/actions/workflows/ci.yml/badge.svg)](https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/actions/workflows/ci.yml)
-[![Interactive Explorer](https://img.shields.io/badge/Interactive_Explorer-oktafianbp.github.io-9A3412)](https://oktafianbp.github.io/#sim-power-pdkb)
+[![Interactive Explorer](https://img.shields.io/badge/Interactive_Explorer-oktafianbp.github.io-047857)](https://oktafianbp.github.io/#sim-power-pdkb)
 
 **Medium-Voltage Utility Reliability Modeling & Peer-Reviewed Off-Grid Solar PV Commissioning**  
 Author: **Oktafian Bayu Prakosa, S.T.** ([Live Portfolio & Explorer](https://oktafianbp.github.io/#sim-power-pdkb) · [LinkedIn](https://linkedin.com/in/oktafianbp))  
@@ -74,3 +80,22 @@ python -m unittest discover -s tests -v
 ## License
 
 Released under the [MIT License](LICENSE). Copyright (c) 2026 Oktafian Bayu Prakosa, S.T.
+
+---
+
+## Architecture Overview
+
+```mermaid
+flowchart LR
+  PLN["20 kV Feeder Data<br/>(347 PDKB Jobs)"] --> IEEE["IEEE 1366 Analyzer<br/>SAIDI / SAIFI &amp; Energy"]
+  SOL["Solar PV + LiFePO4<br/>Sizing CSV"] --> SIZER["Off-Grid PV Sizer<br/>(6x 100Wp Lights)"]
+  IEEE --> OUT["18,143.197 kWh Preserved"]
+  SIZER --> OUT2["87.6% CAPEX Reduction (JUPAMU)"]
+```
+
+## Governance, Decisions & Dual-Forge Mirror
+
+* **Architecture Decision Record:** [ADR 0001](docs/adr/0001-architecture.md)
+* **Security & Changelog:** [SECURITY.md](SECURITY.md) | [CHANGELOG.md](CHANGELOG.md)
+* **GitLab Dual-Forge Profile:** [gitlab.com/oktafianbp](https://gitlab.com/oktafianbp) (automated push sync via `.github/workflows/mirror-gitlab.yml`)
+
