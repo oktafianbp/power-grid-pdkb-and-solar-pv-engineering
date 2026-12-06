@@ -93,6 +93,13 @@ flowchart LR
   SIZER --> OUT2["87.6% CAPEX Reduction (JUPAMU)"]
 ```
 
+## Interactive Google Colab Computational Lab
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb)
+
+* **Notebook:** [`notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb`](notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb) (`pandapower` 20 kV load-flow + IEC 60909 fault study, IEEE 1366 PDKB Scope-2 ESG audit, `pvlib` clear-sky yield & 10,000-trial LCOE Monte Carlo with zero-install interactive `#@param` sliders).
+* **Exported 300 DPI Vector Plot:** [`docs/colab_01_pdkb_pvlib_lcoe.svg`](docs/colab_01_pdkb_pvlib_lcoe.svg)
+
 ## Governance, Decisions & Dual-Forge Mirror
 
 * **Architecture Decision Record:** [ADR 0001](docs/adr/0001-architecture.md)
