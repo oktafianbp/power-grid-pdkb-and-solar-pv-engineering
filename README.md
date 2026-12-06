@@ -10,7 +10,7 @@
 [![Interactive Explorer](https://img.shields.io/badge/Interactive_Explorer-oktafianbp.github.io-047857)](https://oktafianbp.github.io/#sim-power-pdkb)
 
 **Medium-Voltage Utility Reliability Modeling & Peer-Reviewed Off-Grid Solar PV Commissioning**  
-Author: **Oktafian Bayu Prakosa, S.T.** ([Live Portfolio & Explorer](https://oktafianbp.github.io/#sim-power-pdkb) · [LinkedIn](https://linkedin.com/in/oktafianbp))  
+Author: **Oktafian Bayu Prakosa, S.T.** ([Case Study](https://oktafianbp.github.io/projects/pln-20kv-pdkb-solar/) · [Zero-Login Lab 01](https://oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/) · [Grid Lab](https://oktafianbp.github.io/#sim-power-pdkb) · [LinkedIn](https://linkedin.com/in/oktafianbp))  
 References: **IEEE 1366** (`SAIDI/SAIFI`), **JUPAMU Vol. 1 No. 3 (May 2026)** DOI [`10.66031/jupamu.v1i3.297`](https://doi.org/10.66031/jupamu.v1i3.297)
 
 ---
