@@ -106,3 +106,27 @@ flowchart LR
 * **Security & Changelog:** [SECURITY.md](SECURITY.md) | [CHANGELOG.md](CHANGELOG.md)
 * **GitLab Dual-Forge Profile:** [gitlab.com/oktafianbp](https://gitlab.com/oktafianbp) (automated push sync via `.github/workflows/mirror-gitlab.yml`)
 
+<!-- DIATAXIS_V7_START -->
+---
+
+## 1. Tutorial (Quickstart)
+
+1. Execute `python -m unittest discover -s tests -v` to check IEEE 1366 SAIDI/SAIFI & `18,143.197 kWh` figures.
+2. Run [Colab 01](https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb) for `pandapower` 20 kV load-flow & `pvlib` LCOE simulation.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb)
+
+## 2. How-To Guides
+
+- Inspect `docs/pdkb_metrics.json` to trace monthly PDKB customer counts (`895,550 - 908,834`).
+- Adjust `E_safe = sqrt(3) * V * I * cos(phi) * t` parameters interactively in the Colab notebook.
+
+## 3. Reference
+
+- [C4 Model Architecture Diagram](docs/c4_architecture.svg)
+- `docs/pdkb_metrics.json` & JUPAMU DOI [`10.66031/jupamu.v1i3.297`](https://doi.org/10.66031/jupamu.v1i3.297)
+![C4 Model Architecture](docs/c4_architecture.svg)
+
+## 4. Explanation
+
+Combining utility-scale 20 kV live-line maintenance telemetry with off-grid 600 Wp LiFePO4 community street lighting demonstrates how CAPEX reduction (-87.6%) and SAIDI avoidance both serve grid resilience.
+<!-- DIATAXIS_V7_END -->
