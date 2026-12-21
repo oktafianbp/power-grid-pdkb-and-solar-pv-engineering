@@ -5,10 +5,10 @@
 - **Live Interactive Proof:** [Lab 01 Power Grid Report](https://oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/)
 
 ## Context
-Historical PT PLN utility distribution operations outage spreadsheets contained some feeder log rows with incomplete duration timestamps alongside verified PDKB live-line jobs across `895,550 - regional network` customers.
+Historical PT PLN utility distribution operations outage spreadsheets contained some feeder log rows with incomplete duration timestamps alongside verified live-line PDKB jobs across a regional 20 kV distribution network.
 
 ## Decision
-1. Isolate and exclude incomplete historical baseline rows explicitly in Python validation scripts rather than extrapolating synthetic outage durations.
+1. Isolate and exclude incomplete historical baseline rows explicitly in Python validation scripts rather than extrapolating missing outage durations.
 2. Enforce automated CI regression checks confirming `347` PDKB jobs, `18,143.197 kWh` saved, `> 55%` SAIDI reduction, and `68%` SAIFI reduction against signed summary bounds.
 
 ## Alternatives Rejected

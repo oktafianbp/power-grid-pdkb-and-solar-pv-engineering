@@ -5,7 +5,6 @@ import math
 from pathlib import Path
 
 OFFICIAL_SIGNED_6M_TOTAL_KWH = 18143.197
-OFFICIAL_SIGNED_6M_REVENUE_IDR = 20566420.53
 OFFICIAL_PDKB_JOB_COUNT = 347
 
 
@@ -42,11 +41,9 @@ def summarize_pdkb_performance(csv_path: Path) -> dict:
     saidi_drops = []
     saifi_drops = []
     row_kwh_sum = 0.0
-    row_idr_sum = 0.0
 
     for row in rows:
         row_kwh_sum += float(row["energy_preserved_kwh"])
-        row_idr_sum += float(row["revenue_preserved_idr"])
         saifi_drops.append(
             compute_saifi_reduction_pct(
                 float(row["saifi_without_pdkb_count"]),
@@ -65,13 +62,10 @@ def summarize_pdkb_performance(csv_path: Path) -> dict:
     return {
         "months_recorded": len(rows),
         "pdkb_job_points": OFFICIAL_PDKB_JOB_COUNT,
-        "peak_customers_served": max(int(r["customers_served"]) for r in rows),
         "avg_saidi_reduction_pct": avg_saidi_drop,
         "peak_saidi_reduction_pct": peak_saidi_drop,
         "avg_saifi_reduction_pct": avg_saifi_drop,
         "peak_saifi_reduction_pct": peak_saifi_drop,
         "monthly_rows_kwh_sum": round(row_kwh_sum, 3),
-        "monthly_rows_idr_sum": round(row_idr_sum, 2),
         "official_signed_6m_kwh": OFFICIAL_SIGNED_6M_TOTAL_KWH,
-        "official_signed_6m_idr": OFFICIAL_SIGNED_6M_REVENUE_IDR,
     }
