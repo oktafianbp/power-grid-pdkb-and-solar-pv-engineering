@@ -23,7 +23,7 @@ Using the 3-phase energy conservation relation `E_safe = sqrt(3) * V * I * cos(p
 
 * **Monthly SAIDI Reduction:** **`> 55%` average reduction** (peaking in June at `5.36` vs. `14.00 min/customer`)
 * **Monthly SAIFI Reduction:** **`68%` average reduction** (reaching `0.38` vs. `1.38 interruptions/customer` in June)
-* **Signed 6-Month Preserved Output:** **`18,143.197 kWh`** preserved over Jan-Jun 2024 (~`15.78 tCO2e` Scope-2 JAMALI emissions avoided)
+* **Signed 6-Month Preserved Output:** **`18,143.2 kWh`** preserved over Jan-Jun 2024 (~`15.78 tCO2e` Scope-2 JAMALI emissions avoided)
 
 ![20 kV Distribution SAIDI Comparison Chart](docs/saidi_comparison_2024.svg)
 
@@ -89,7 +89,7 @@ Released under the [MIT License](LICENSE). Copyright (c) 2026 Oktafian Bayu Prak
 flowchart LR
   PLN["20 kV Feeder Data<br/>(347 PDKB Jobs)"] --> IEEE["IEEE 1366 Analyzer<br/>SAIDI / SAIFI &amp; Energy"]
   SOL["Solar PV + LiFePO4<br/>Sizing CSV"] --> SIZER["Off-Grid PV Sizer<br/>(6 x 100 Wp Lights)"]
-  IEEE --> OUT["18,143.197 kWh Preserved"]
+  IEEE --> OUT["18,143.2 kWh Preserved"]
   SIZER --> OUT2["87.6% CAPEX Reduction (JUPAMU)"]
 ```
 
@@ -113,7 +113,7 @@ flowchart LR
 
 ### Tutorial (Quickstart)
 
-1. Execute `python -m unittest discover -s tests -v` to check IEEE 1366 SAIDI/SAIFI & `18,143.197 kWh` figures.
+1. Execute `python -m unittest discover -s tests -v` to check IEEE 1366 SAIDI/SAIFI & `18,143.2 kWh` figures.
 2. Run [Colab 01](https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb) for `pandapower` 20 kV load-flow & `pvlib` 25,000-trial LCOE simulation.
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb)
 

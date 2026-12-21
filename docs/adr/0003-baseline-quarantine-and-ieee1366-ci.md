@@ -9,7 +9,7 @@ Historical PT PLN utility distribution operations outage spreadsheets contained 
 
 ## Decision
 1. Isolate and exclude incomplete historical baseline rows explicitly in Python validation scripts rather than extrapolating missing outage durations.
-2. Enforce automated CI regression checks confirming `347` PDKB jobs, `18,143.197 kWh` saved, `> 55%` SAIDI reduction, and `68%` SAIFI reduction against signed summary bounds.
+2. Enforce automated CI regression checks confirming `347` PDKB jobs, `18,143.2 kWh` saved, `> 55%` SAIDI reduction, and `68%` SAIFI reduction against signed summary bounds.
 
 ## Alternatives Rejected
 - Silent mean-imputation of missing baseline outage rows (risks overstated reliability deltas).

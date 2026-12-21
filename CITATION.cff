@@ -10,4 +10,4 @@ repository-code: "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-eng
 url: "https://oktafianbp.github.io/projects/pln-20kv-pdkb/"
 date-released: "2026-12-21"
 license: "MIT"
-abstract: "IEEE 1366 reliability preservation modeling across 347 live-line 20 kV PDKB jobs (18,143.197 kWh preserved, ~15.78 tCO2e Scope-2 avoided) and JUPAMU 2026 peer-reviewed 600 Wp (6 x 100 Wp) off-grid LiFePO4 street lighting sizing (87.6% CAPEX reduction)."
+abstract: "IEEE 1366 reliability preservation modeling across 347 live-line 20 kV PDKB jobs (18,143.2 kWh preserved, ~15.78 tCO2e Scope-2 avoided) and JUPAMU 2026 peer-reviewed 600 Wp (6 x 100 Wp) off-grid LiFePO4 street lighting sizing (87.6% CAPEX reduction)."
