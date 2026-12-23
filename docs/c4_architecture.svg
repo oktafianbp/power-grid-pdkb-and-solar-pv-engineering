@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410" role="img" aria-label="C4 Architecture: 20 kV PDKB Reliability &amp; 600 Wp Solar PV">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410" role="img" aria-label="C4 Architecture: 20 kV PDKB Reliability &amp; Community Solar Study">
   <defs>
     <marker id="c4arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#111315"/>
@@ -6,8 +6,8 @@
   </defs>
   <rect width="880" height="410" rx="12" fill="#FFFFFF" stroke="#D4D8DC" stroke-width="1.5"/>
   <rect x="20" y="18" width="840" height="50" rx="8" fill="#ECF6F2" stroke="#0B5D4E" stroke-width="1"/>
-  <text x="36" y="40" fill="#111315" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">C4 Architecture: 20 kV PDKB Reliability &amp; 600 Wp Solar PV</text>
-  <text x="36" y="58" fill="#0B5D4E" font-family="Consolas, monospace" font-size="12" font-weight="600">IEEE 1366 SAIDI/SAIFI · 347 Live-Line Jobs · JUPAMU DOI 10.66031</text>
+  <text x="36" y="40" fill="#111315" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">C4 Architecture: 20 kV PDKB Reliability &amp; Community Solar Study</text>
+  <text x="36" y="58" fill="#0B5D4E" font-family="Consolas, monospace" font-size="12" font-weight="600">IEEE 1366 Window A (-53.4% SAIDI / -68.4% SAIFI) · JUPAMU DOI 10.66031</text>
 
   <rect x="30" y="96" width="190" height="92" rx="10" fill="#0E1114"/>
   <text x="125" y="124" text-anchor="middle" fill="#34D399" font-family="Consolas, monospace" font-size="11" font-weight="700">[C4 PERSON / ACTOR]</text>
@@ -17,7 +17,7 @@
   <rect x="290" y="88" width="290" height="108" rx="10" fill="#0B5D4E"/>
   <text x="435" y="114" text-anchor="middle" fill="#ECF6F2" font-family="Consolas, monospace" font-size="11" font-weight="700">[C4 CORE SYSTEM / CONTAINER]</text>
   <text x="435" y="142" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">20 kV PDKB &amp; Solar Model</text>
-  <text x="435" y="166" text-anchor="middle" fill="#ECF6F2" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">18,143.2 kWh &amp; 87.6% CAPEX Cut</text>
+  <text x="435" y="166" text-anchor="middle" fill="#ECF6F2" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">-53.4% SAIDI | -68.4% SAIFI (Window A)</text>
 
   <rect x="650" y="96" width="200" height="92" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
   <text x="750" y="122" text-anchor="middle" fill="#1D4ED8" font-family="Consolas, monospace" font-size="11" font-weight="700">[EXTERNAL / EVIDENCE]</text>
@@ -33,12 +33,12 @@
   <rect x="52" y="268" width="242" height="98" rx="8" fill="#FFFFFF" stroke="#0B5D4E" stroke-width="1.5"/>
   <text x="173" y="294" text-anchor="middle" fill="#0B5D4E" font-family="Consolas, monospace" font-size="11" font-weight="700">[COMPONENT A]</text>
   <text x="173" y="318" text-anchor="middle" fill="#111315" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">pandapower Feeder Twin</text>
-  <text x="173" y="340" text-anchor="middle" fill="#434B54" font-family="Segoe UI, Arial, sans-serif" font-size="11">Regional 20 kV Network (&gt; 55% SAIDI)</text>
+  <text x="173" y="340" text-anchor="middle" fill="#434B54" font-family="Segoe UI, Arial, sans-serif" font-size="11">Regional 20 kV Network (-53.4% SAIDI)</text>
 
   <rect x="319" y="268" width="242" height="98" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
   <text x="440" y="294" text-anchor="middle" fill="#1D4ED8" font-family="Consolas, monospace" font-size="11" font-weight="700">[COMPONENT B]</text>
-  <text x="440" y="318" text-anchor="middle" fill="#111315" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">LiFePO4 &amp; MPPT Sizing</text>
-  <text x="440" y="340" text-anchor="middle" fill="#1D4ED8" font-family="Segoe UI, Arial, sans-serif" font-size="11">6 x 100 Wp Autonomy &amp; LCOE</text>
+  <text x="440" y="318" text-anchor="middle" fill="#111315" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">Exploratory PV Sizer (Sim)</text>
+  <text x="440" y="340" text-anchor="middle" fill="#1D4ED8" font-family="Segoe UI, Arial, sans-serif" font-size="11">6 LED Points · 11-12 h/night (JUPAMU)</text>
 
   <rect x="586" y="268" width="242" height="98" rx="8" fill="#0E1114"/>
   <text x="707" y="294" text-anchor="middle" fill="#34D399" font-family="Consolas, monospace" font-size="11" font-weight="700">[QUALITY &amp; TELEMETRY GATE]</text>

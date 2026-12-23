@@ -1,134 +1,103 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
-  <img alt="20 kV Power Grid PDKB Reliability & 600 W Off-Grid Solar PV Suite" src="assets/header-light.svg" width="880">
+  <img alt="20 kV Power Grid PDKB Reliability and Community Solar LED Study" src="assets/header-light.svg" width="880">
 </picture>
 
-# 20 kV Power Grid PDKB Reliability & 600 W Off-Grid Solar PV Engineering
+# 20 kV Power Grid PDKB Reliability & Community Solar LED Study Suite
 
 [![Power Grid & Solar PV Verification CI](https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/actions/workflows/ci.yml/badge.svg)](https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/actions/workflows/ci.yml)
 [![Interactive Explorer](https://img.shields.io/badge/Interactive_Explorer-oktafianbp.github.io-0B5D4E)](https://oktafianbp.github.io/twin/)
 
-**Medium-Voltage Utility Reliability Modeling & Peer-Reviewed Off-Grid Solar PV Commissioning**  
-Author: **Oktafian Bayu Prakosa, S.T.** ([2.5D Digital Twin (/twin/)](https://oktafianbp.github.io/twin/) · [Case Study](https://oktafianbp.github.io/projects/pln-20kv-pdkb/) · [Zero-Login Lab 01](https://oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/) · [MADR ADRs](docs/adr/) · [LinkedIn](https://linkedin.com/in/oktafianbp))  
+**Medium-Voltage Utility Reliability Analysis (Window A) & Co-Authored Community Solar LED Field Study**
+Author: **Oktafian Bayu Prakosa, S.T.** ([20 kV PDKB Case Study](https://oktafianbp.github.io/projects/pln-20kv-pdkb/) · [RTH Cingkrang Solar Case Study](https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/) · [2.5D Digital Twin (/twin/)](https://oktafianbp.github.io/twin/) · [Lab 01 Report](https://oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/) · [Retrospective ADRs](docs/adr/) · [LinkedIn](https://linkedin.com/in/oktafianbp))
 References: **IEEE 1366** (`SAIDI/SAIFI`), **JUPAMU Vol. 1 No. 3 (May 2026)** DOI [`10.66031/jupamu.v1i3.297`](https://doi.org/10.66031/jupamu.v1i3.297)
 
 ---
 
-## 1. PT PLN (Persero) 20 kV Distribution & PDKB Live-Line Reliability Study
+## 1. Executive Overview
 
-During field engineering duty at **PT PLN (Persero)** (`Oct 2024 - Nov 2024`), field inspections covered energized 20 kV distribution transformers, medium-voltage cables, `PMT` circuit breakers, `LBS/DS` switching gear, and protection relays under strict K3 protocols with **zero incidents** and **zero outages during PEPARNAS national standby**.
+This repository pairs two power-distribution studies with reproducible Python verification:
 
-Using the 3-phase energy conservation relation `E_safe = sqrt(3) * V * I * cos(phi) * t` (`20 kV` line-to-line, `PF 0.85`, `90 - 96 A` feeder load), the signed management-approved report evaluated **347 live-line (PDKB) maintenance jobs** across a **regional 20 kV distribution network**:
+1. **PT PLN (Persero) 20 kV Distribution & PDKB Live-Line Reliability (`Oct - Nov 2024`):** Field inspections of energized 20 kV distribution transformers, medium-voltage cables, `PMT` circuit breakers, `LBS/DS` switching gear, and protection relays with **0 HSE/K3 incidents** and **0 outages** on assigned feeders during PEPARNAS XVII standby. Monthly IEEE 1366 reliability indices are evaluated strictly over **Window A** (`January + March-June`, 5 complete baseline months), showing **`-53.4%` SAIDI** and **`-68.4%` SAIFI** reductions.
+2. **Community-Service Solar LED Lighting Study (`Jan - Feb 2025`, JUPAMU 1(3)):** Co-authored a community-service study on six solar-powered LED lighting points at RTH Cingkrang, Gunung Kidul. Over about one week of testing, the lamps ran roughly 11 to 12 hours per night, and less on overcast days (JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297).
 
-* **Monthly SAIDI Reduction:** **`> 55%` average reduction** (peaking in June at `5.36` vs. `14.00 min/customer`)
-* **Monthly SAIFI Reduction:** **`68%` average reduction** (reaching `0.38` vs. `1.38 interruptions/customer` in June)
-* **Signed 6-Month Preserved Output:** **`18,143.2 kWh`** preserved over Jan-Jun 2024 (~`15.78 tCO2e` Scope-2 JAMALI emissions avoided)
+---
+
+## 2. Evidence-Tier Verification Matrix
+
+| Engineering Metric / Study Output | Evidence Tier | Verified Value & Methodology Scope |
+| :--- | :---: | :--- |
+| **Window A SAIDI Reduction (PT PLN 20 kV)** | **Field / Automated CI** | **`-53.4%`** (`98.75 -> 45.97 min/customer`, exact `-53.45%`) across `Jan + Mar-Jun` (5 complete months; `Feb` quarantined due to missing baseline) |
+| **Window A SAIFI Reduction (PT PLN 20 kV)** | **Field / Automated CI** | **`-68.4%`** (`7.15 -> 2.26 interruptions/customer`, exact `-68.39%`) over the identical Window A 5-month boundary |
+| **HSE/K3 & PEPARNAS XVII Standby** | **Field** | **`0` HSE/K3 incidents** and **`0` outages** on assigned 20 kV feeders |
+| **RTH Cingkrang Solar LED Field Study** | **Publication / Field** | 6 solar-powered LED points tested ~1 week; roughly `11 to 12 h` per night, shorter on overcast days (`JUPAMU 1(3)`, DOI `10.66031/jupamu.v1i3.297`) |
+| **Exploratory PV Sizer & 25k LCOE Lab** | **Simulation** | `src/offgrid_pv_sizer.py` and `notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb` provide generic parameterized simulations (separate from JUPAMU field hardware claims) |
+| **Cumulative kWh / Operation Counts** | **Withheld (`BELUM_TERBUKTI`)** | Withheld from fixed public headlines pending physical signed internship ledger page-by-page reconciliation |
+
+---
+
+## 3. Arc42 / C4 Architecture & Field Visuals
+
+```mermaid
+flowchart LR
+  PLN["20 kV Monthly CSV<br/>Window A (5 Complete Months)"] --> IEEE["IEEE 1366 Analyzer<br/>src/ieee1366_pdkb_analyzer.py"]
+  SOL["Exploratory Inputs<br/>(Simulation Only)"] --> SIZER["Off-Grid LED Sizer<br/>src/offgrid_pv_sizer.py"]
+  IEEE --> OUT["-53.4% SAIDI | -68.4% SAIFI | 0 HSE/K3"]
+  SIZER --> OUT2["Nightly Wh &amp; Autonomy Simulator"]
+```
+
+![C4 Model Architecture](docs/c4_architecture.svg)
 
 ![20 kV Distribution SAIDI Comparison Chart](docs/saidi_comparison_2024.svg)
 
-*Interactive explorer:* [Inspect monthly SAIDI/SAIFI & Solar CAPEX interactively](https://oktafianbp.github.io/twin/) · [Detailed K3 & dataset note](docs/20kv_switchgear_k3_sop_summary.md)
-
----
-
-## 2. 600 W Off-Grid LiFePO4 Solar PV Street Lighting (Peer-Reviewed JUPAMU 2026)
-
-Led a 5-member engineering team commissioning six **100 Wp (600 W total)** off-grid Solar PV + IoT street lights with **128-LED** fixtures, **LiFePO4** battery storage, and **LDR** dusk-to-dawn automation at RTH Cingkrang, Desa Wisata Tepus, Gunung Kidul (`Jan - Feb 2025`):
-
-| Geospatial Deployment Map (6 Poles) | Commissioned 600 W Solar Street Light Pole |
+| Geospatial Site Map (RTH Cingkrang, 6 Lighting Points) | Commissioned Community Solar LED Pole |
 | :---: | :---: |
-| ![Geospatial Site Map of 6 Solar Poles](assets/p6_site_map_gunungkidul.jpg) | ![Commissioned Solar PV Pole and Engineering Team](assets/p7_commissioned_solar_pole.jpg) |
-
-| Metric | Solar PV + IoT System | Conventional Grid-Wired | Verified Outcome |
-| :--- | :--- | :--- | :--- |
-| **Capital Cost per Pole** | **Rp 253,000** | Rp 2,036,000 | **87.6% capital cost savings** across 6 poles |
-| **Autonomous Nightly Runtime** | **11 - 12 hrs/night** (LDR) | Grid-dependent | Zero monthly utility bill |
-| **Battery Reserve** | **20 - 36 hr LiFePO4** | None during outage | Continuous public illumination |
-| **Peer-Reviewed Publication** | JUPAMU Vol. 1 No. 3 (May 2026) | [Journal Article](https://jurnal.ihsancahayapustaka.id/index.php/jupamu/article/view/297) | DOI [`10.66031/jupamu.v1i3.297`](https://doi.org/10.66031/jupamu.v1i3.297) |
+| ![Geospatial Site Map of 6 Solar Poles](assets/p6_site_map_gunungkidul.jpg) | ![Commissioned Solar LED Pole and Team](assets/p7_commissioned_solar_pole.jpg) |
 
 ---
 
-## 3. Repository Structure & Verification
+## 4. Retrospective Architecture Decision Records (MADR v4.0)
 
-```text
-power-grid-pdkb-and-solar-pv-engineering/
-├── .github/workflows/ci.yml
-├── assets/
-│   ├── p6_site_map_gunungkidul.jpg
-│   └── p7_commissioned_solar_pole.jpg
-├── data/
-│   ├── jupamu_600w_solar_sizing.csv
-│   └── pln_20kv_pdkb_2024.csv
-├── docs/
-│   ├── 20kv_switchgear_k3_sop_summary.md
-│   └── saidi_comparison_2024.svg
-├── src/
-│   ├── ieee1366_pdkb_analyzer.py
-│   └── offgrid_pv_sizer.py
-├── tests/
-│   └── test_power_and_solar_metrics.py
-├── LICENSE
-└── README.md
-```
+* [ADR-0001 (Retrospective)](docs/adr/0001-architecture.md): Separating verified IEEE 1366 Window A field aggregates from exploratory off-grid solar LED sizing simulations.
+* [ADR-0002 (Superseded / Corrected Retrospective)](docs/adr/): Audit correction aligning RTH Cingkrang lighting claims strictly with verified JUPAMU 1(3) field observations.
+* [ADR-0003 (Retrospective)](docs/adr/0003-baseline-quarantine-and-ieee1366-ci.md): Quarantining incomplete February baseline rows and enforcing uniform Window A CI assertions.
 
-Run automated verification locally:
+---
 
-```bash
-python -m unittest discover -s tests -v
-```
+## 5. Known Limitations & Audit Boundaries
+
+1. **February Baseline Quarantine:** `February` lacks a complete `saidi_without_pdkb_min` baseline in `data/pln_20kv_pdkb_2024.csv`. Rather than imputing missing outage minutes, `src/ieee1366_pdkb_analyzer.py` excludes `February` from both SAIDI and SAIFI so both indices report over the exact same 5-month **Window A**.
+2. **Withheld Unreconciled Totals (`BELUM_TERBUKTI`):** Cumulative preserved-energy kWh totals and aggregate operation counts are explicitly flagged `BELUM_TERBUKTI` in `docs/pdkb_metrics.json` and CI tests until reconciled directly against the physical signed internship report.
+3. **JUPAMU 1(3) Scope Boundary:** Because the published community-service paper contains conflicting unit hardware specs and compares against a manual solar kit rather than utility line extension, only the directly verified 6-point, ~1-week, `11 to 12 h/night` (shorter on overcast days) observation is reported as field evidence.
+
+---
+
+## 6. Documentation Map (Diataxis) & Local Verification
+
+### Tutorial (Quickstart)
+
+1. Run the deterministic verification suite locally:
+   ```bash
+   python -m unittest discover -s tests -v
+   ```
+2. Open [Colab Lab 01](https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb) for `pandapower` 20 kV load-flow and exploratory `pvlib` simulation.
+
+### How-To Guides
+
+* Inspect [`docs/pdkb_metrics.json`](docs/pdkb_metrics.json) and [`data/pln_20kv_pdkb_2024.csv`](data/pln_20kv_pdkb_2024.csv) to audit exact Window A sums (`98.75 -> 45.97` SAIDI; `7.15 -> 2.26` SAIFI).
+* Use `src/offgrid_pv_sizer.py` strictly as a parameterized simulation helper for exploratory battery autonomy studies.
+
+### Reference
+
+* [`docs/20kv_switchgear_k3_sop_summary.md`](docs/20kv_switchgear_k3_sop_summary.md) · [`data/jupamu_600w_solar_sizing.csv`](data/jupamu_600w_solar_sizing.csv) · [`docs/colab_01_pdkb_pvlib_lcoe.svg`](docs/colab_01_pdkb_pvlib_lcoe.svg)
+* Live Case Studies: [PT PLN 20 kV PDKB](https://oktafianbp.github.io/projects/pln-20kv-pdkb/) · [RTH Cingkrang Solar Study](https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/)
+* [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md) · [GitLab Mirror](https://gitlab.com/oktafianbp)
+
+### Explanation
+
+Transparently quarantining incomplete utility baseline rows and separating verified field observations from exploratory simulations ensures every public reliability figure can be audited directly from source data.
 
 ## License
 
 Released under the [MIT License](LICENSE). Copyright (c) 2026 Oktafian Bayu Prakosa, S.T.
-
----
-
-## Architecture Overview
-
-```mermaid
-flowchart LR
-  PLN["20 kV Feeder Data<br/>(347 PDKB Jobs)"] --> IEEE["IEEE 1366 Analyzer<br/>SAIDI / SAIFI &amp; Energy"]
-  SOL["Solar PV + LiFePO4<br/>Sizing CSV"] --> SIZER["Off-Grid PV Sizer<br/>(6 x 100 Wp Lights)"]
-  IEEE --> OUT["18,143.2 kWh Preserved"]
-  SIZER --> OUT2["87.6% CAPEX Reduction (JUPAMU)"]
-```
-
-## Interactive Google Colab Computational Lab
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb)
-
-* **Notebook:** [`notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb`](notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb) (`pandapower` 20 kV load-flow + IEC 60909 fault study, IEEE 1366 PDKB Scope-2 ESG audit, `pvlib` clear-sky yield & 25,000-trial LCOE Monte Carlo with zero-install interactive `#@param` sliders).
-* **Exported 300 DPI Vector Plot:** [`docs/colab_01_pdkb_pvlib_lcoe.svg`](docs/colab_01_pdkb_pvlib_lcoe.svg)
-
-## Governance, Decisions & Dual-Forge Mirror
-
-* **Architecture Decision Record:** [ADR 0001](docs/adr/0001-architecture.md)
-* **Security & Changelog:** [SECURITY.md](SECURITY.md) | [CHANGELOG.md](CHANGELOG.md)
-* **GitLab Dual-Forge Profile:** [gitlab.com/oktafianbp](https://gitlab.com/oktafianbp) (automated push sync via `.github/workflows/mirror-gitlab.yml`)
-
-<!-- DIATAXIS_V7_START -->
----
-
-## 4. Documentation Map (Diataxis)
-
-### Tutorial (Quickstart)
-
-1. Execute `python -m unittest discover -s tests -v` to check IEEE 1366 SAIDI/SAIFI & `18,143.2 kWh` figures.
-2. Run [Colab 01](https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb) for `pandapower` 20 kV load-flow & `pvlib` 25,000-trial LCOE simulation.
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb)
-
-### How-To Guides
-
-- Inspect `docs/pdkb_metrics.json` to trace monthly PDKB SAIDI/SAIFI reductions and preserved energy across the regional 20 kV network.
-- Adjust `E_safe = sqrt(3) * V * I * cos(phi) * t` parameters interactively in the Colab notebook.
-
-### Reference
-
-- [C4 Model Architecture Diagram](docs/c4_architecture.svg)
-- `docs/pdkb_metrics.json` & JUPAMU DOI [`10.66031/jupamu.v1i3.297`](https://doi.org/10.66031/jupamu.v1i3.297)
-![C4 Model Architecture](docs/c4_architecture.svg)
-
-### Explanation
-
-Combining utility-scale 20 kV live-line maintenance telemetry with off-grid 600 Wp LiFePO4 community street lighting demonstrates how CAPEX reduction (-87.6%) and SAIDI avoidance both serve grid resilience.
-<!-- DIATAXIS_V7_END -->

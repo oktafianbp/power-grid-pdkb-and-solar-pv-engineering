@@ -1,12 +1,15 @@
-# ADR 0001: Deterministic IEEE 1366 Energy Preservation & Off-Grid Autonomy Modeling
+# ADR-0001: Deterministic IEEE 1366 Window A Reliability & Exploratory Solar Sizing (Retrospective ADR)
 
-* **Status:** Accepted (2026-12-06)
-* **Owner:** Oktafian Bayu Prakosa, S.T.
+- **Status:** Accepted (Retrospective ADR, updated 2026-12-22)
+- **Owner:** Oktafian Bayu Prakosa, S.T.
 
 ## Context & Decision
 
-Verify both utility live-line interruption avoidance (E_safe = sqrt(3)*V*I*cos(phi)*t) and off-grid LiFePO4 20-36 hr autonomy sizing via reproducible Python analyzers backed by signed CSV tables.
+Separate verified field reliability aggregates from exploratory sizing calculations:
+
+1. Compute 20 kV PDKB SAIDI (`-53.4%`) and SAIFI (`-68.4%`) strictly over **Window A** (`Jan + Mar-Jun`, 5 complete baseline months) in `src/ieee1366_pdkb_analyzer.py`, quarantining incomplete baseline rows (`February`) and withholding unreconciled cumulative kWh / operation totals (`BELUM_TERBUKTI`).
+2. Keep `src/offgrid_pv_sizer.py` strictly labeled as a parameterized exploratory `simulation` model separate from the co-authored JUPAMU 1(3) field lighting observations (`11 to 12 h` per night over roughly one week of testing).
 
 ## Consequences
 
-Every field metric matches published institutional and JUPAMU 2026 figures with zero rounding ambiguity.
+Every metric published in CI and portfolio views is traceable to raw CSV inputs or explicitly tagged as simulation.

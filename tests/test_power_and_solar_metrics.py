@@ -6,39 +6,47 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from ieee1366_pdkb_analyzer import (  # noqa: E402
-    OFFICIAL_PDKB_JOB_COUNT,
-    OFFICIAL_SIGNED_6M_TOTAL_KWH,
+    DISCREPANCY_STATUS,
     compute_saidi_reduction_pct,
     compute_saifi_reduction_pct,
-    compute_three_phase_energy_kwh,
     summarize_pdkb_performance,
 )
-from offgrid_pv_sizer import compute_capex_savings_pct, summarize_installation  # noqa: E402
+from offgrid_pv_sizer import (  # noqa: E402
+    compute_relative_cost_diff_pct,
+    estimate_night_energy_wh,
+    summarize_exploratory_sizing,
+)
 
 
 class PowerAndSolarVerificationTests(unittest.TestCase):
-    def test_pdkb_signed_ledger_metrics(self):
+    def test_pdkb_window_a_reliability_metrics(self):
         summary = summarize_pdkb_performance(ROOT / "data" / "pln_20kv_pdkb_2024.csv")
         self.assertEqual(summary["months_recorded"], 6)
-        self.assertEqual(summary["pdkb_job_points"], OFFICIAL_PDKB_JOB_COUNT)
-        self.assertEqual(summary["avg_saidi_reduction_pct"], 54.71)
-        self.assertEqual(summary["peak_saidi_reduction_pct"], 61.71)
-        self.assertGreater(summary["avg_saifi_reduction_pct"], 68.0)
-        self.assertAlmostEqual(summary["official_signed_6m_kwh"], OFFICIAL_SIGNED_6M_TOTAL_KWH, places=3)
+        self.assertEqual(summary["window_a_months_count"], 5)
+        self.assertEqual(summary["excluded_incomplete_months"], ["February"])
+        self.assertAlmostEqual(summary["window_a_saidi_without_sum_min"], 98.75, places=2)
+        self.assertAlmostEqual(summary["window_a_saidi_with_sum_min"], 45.97, places=2)
+        self.assertAlmostEqual(summary["window_a_saidi_reduction_pct"], 53.45, places=2)
+        self.assertAlmostEqual(summary["window_a_saifi_without_sum"], 7.15, places=2)
+        self.assertAlmostEqual(summary["window_a_saifi_with_sum"], 2.26, places=2)
+        self.assertAlmostEqual(summary["window_a_saifi_reduction_pct"], 68.39, places=2)
+        self.assertEqual(summary["peak_monthly_saidi_reduction_pct"], 61.71)
+        self.assertEqual(summary["peak_monthly_saifi_reduction_pct"], 72.46)
+        self.assertEqual(summary["cumulative_kwh_status"], DISCREPANCY_STATUS)
+        self.assertEqual(summary["operation_count_status"], DISCREPANCY_STATUS)
 
-    def test_three_phase_preserved_energy_formula(self):
-        # 20 kV feeder, 90 A line current, PF 0.85, 1.0 h intervention
-        kwh_1h = compute_three_phase_energy_kwh(20.0, 90.0, 0.85, 1.0)
-        self.assertAlmostEqual(kwh_1h, 2650.038, places=3)
+    def test_monthly_saidi_saifi_helpers(self):
         self.assertEqual(compute_saidi_reduction_pct(14.00, 5.36), 61.71)
         self.assertEqual(compute_saifi_reduction_pct(1.38, 0.38), 72.46)
 
-    def test_jupamu_600w_solar_pv_savings(self):
-        self.assertEqual(compute_capex_savings_pct(253000.0, 2036000.0), 87.6)
-        site = summarize_installation(pole_count=6, panel_wp_per_pole=100)
-        self.assertEqual(site["total_array_wp"], 600)
-        self.assertEqual(site["savings_pct"], 87.6)
-        self.assertEqual(site["net_capex_saved_idr"], 10698000.0)
+    def test_exploratory_offgrid_solar_sizer(self):
+        self.assertEqual(compute_relative_cost_diff_pct(500000.0, 1000000.0), 50.0)
+        wh = estimate_night_energy_wh(led_power_w=15.0, nightly_hours=11.5, system_efficiency=0.85)
+        self.assertAlmostEqual(wh, 202.94, places=2)
+        site = summarize_exploratory_sizing(point_count=6, led_power_w=15.0, nightly_hours=11.5)
+        self.assertEqual(site["evidence_level"], "simulation")
+        self.assertEqual(site["point_count"], 6)
+        self.assertAlmostEqual(site["total_nightly_wh"], 1217.64, places=2)
 
 
 if __name__ == "__main__":

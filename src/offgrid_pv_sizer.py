@@ -1,26 +1,44 @@
-"""Off-grid 600 W solar PV street lighting economics and sizing verifier (JUPAMU DOI 10.66031/jupamu.v1i3.297)."""
+"""Generic off-grid solar LED lighting sizing and exploratory CAPEX comparator.
+
+Field reference note (JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297):
+Co-authored community-service study on six solar-powered LED lighting points at
+RTH Cingkrang, Gunung Kidul. Over about one week of testing, the lamps ran
+roughly 11 to 12 h per night, and less on overcast days. Economic comparison
+functions below are generic parameterized models (simulation / exploratory only).
+"""
 
 
-def compute_capex_savings_pct(solar_unit_idr: float, conventional_unit_idr: float) -> float:
-    if conventional_unit_idr <= 0:
+def compute_relative_cost_diff_pct(option_a_idr: float, option_b_idr: float) -> float:
+    """Compute percentage difference of option A relative to reference option B."""
+    if option_b_idr <= 0:
         return 0.0
-    return round(((conventional_unit_idr - solar_unit_idr) / conventional_unit_idr) * 100.0, 1)
+    return round(((option_b_idr - option_a_idr) / option_b_idr) * 100.0, 1)
 
 
-def summarize_installation(
-    pole_count: int = 6,
-    panel_wp_per_pole: int = 100,
-    solar_unit_idr: float = 253000.0,
-    conventional_unit_idr: float = 2036000.0,
+def estimate_night_energy_wh(led_power_w: float, nightly_hours: float, system_efficiency: float = 0.85) -> float:
+    """Estimate nightly battery energy demand (Wh) for dusk-to-dawn LED lighting."""
+    if led_power_w <= 0 or nightly_hours <= 0 or system_efficiency <= 0:
+        return 0.0
+    return round((led_power_w * nightly_hours) / system_efficiency, 2)
+
+
+def summarize_exploratory_sizing(
+    point_count: int = 6,
+    led_power_w: float = 15.0,
+    nightly_hours: float = 11.5,
+    autonomy_nights: float = 2.0,
+    system_efficiency: float = 0.85,
 ) -> dict:
-    total_wp = pole_count * panel_wp_per_pole
-    total_solar_idr = pole_count * solar_unit_idr
-    total_conv_idr = pole_count * conventional_unit_idr
+    """Return exploratory (simulated) battery and PV array sizing for user-specified inputs."""
+    nightly_wh_per_point = estimate_night_energy_wh(led_power_w, nightly_hours, system_efficiency)
+    total_nightly_wh = round(nightly_wh_per_point * point_count, 2)
+    recommended_battery_wh_per_point = round((nightly_wh_per_point * autonomy_nights) / 0.8, 2)
     return {
-        "pole_count": pole_count,
-        "total_array_wp": total_wp,
-        "savings_pct": compute_capex_savings_pct(solar_unit_idr, conventional_unit_idr),
-        "total_solar_idr": round(total_solar_idr, 2),
-        "total_conventional_idr": round(total_conv_idr, 2),
-        "net_capex_saved_idr": round(total_conv_idr - total_solar_idr, 2),
+        "evidence_level": "simulation",
+        "point_count": point_count,
+        "led_power_w": led_power_w,
+        "nightly_hours": nightly_hours,
+        "nightly_wh_per_point": nightly_wh_per_point,
+        "total_nightly_wh": total_nightly_wh,
+        "recommended_battery_wh_per_point_80pct_dod": recommended_battery_wh_per_point,
     }

@@ -1,18 +1,17 @@
-# ADR-0002: 600 Wp Off-Grid LiFePO4 Solar PV Streetlight vs 220 VAC Extension (87.6% CAPEX Cut)
+# ADR-0002: Community-Service Solar LED Lighting Study Scope Correction (Retrospective ADR)
 
-- **Status:** Accepted
-- **Date:** 2026-05-15
-- **Live Interactive Proof:** [2.5D Digital Twin (/twin/)](https://oktafianbp.github.io/twin/) · [JUPAMU DOI](https://doi.org/10.66031/jupamu.v1i3.297)
+- **Status:** Superseded / Corrected (Retrospective ADR, 2026-12-22)
+- **Original Date:** 2026-05-15
+- **Live Reference:** [Project Case Study](https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/) | [JUPAMU DOI](https://doi.org/10.66031/jupamu.v1i3.297)
 
 ## Context
-Extending low-voltage 220 VAC overhead lines to six scattered public streetlighting points in RTH Cingkrang, Gunung Kidul cost `Rp 2,036,000` per pole, delaying village safety illumination budgets.
+Earlier documentation for the RTH Cingkrang, Gunung Kidul community-service solar LED study overstated system sizing and comparative economic savings by citing inconsistent unit ratings and treating a manual solar-system cost comparison from the paper as a utility overhead-line extension comparison.
 
 ## Decision
-1. Commission six modular `100 Wp` (`600 Wp` total) off-grid Solar PV streetlights (`128-LED`, `LiFePO4` battery bank, automatic LDR dusk-to-dawn controller for `11-12 hr/night`, `20-36 hr` reserve).
-2. Achieve verified unit cost of `Rp 253,000` (**87.6% CAPEX savings**) and publish methodology in JUPAMU Vol. 1 No. 3 (May 2026, DOI `10.66031/jupamu.v1i3.297`).
-
-## Alternatives Rejected
-- Conventional grid extension (`Rp 2,036,000/unit`) or shallow-cycle lead-acid storage with high maintenance replacement frequency.
+1. Adopt the verified, evidence-bounded summary across all public channels:
+   > Co-authored a community-service study on six solar-powered LED lighting points at RTH Cingkrang, Gunung Kidul. Over about one week of testing, the lamps ran roughly 11 to 12 hours per night, and less on overcast days (JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297).
+2. Withdraw unverified panel wattage, battery chemistry/autonomy ratings, installed IoT claims, and comparative cost-savings percentages from public documentation and CI fixtures.
+3. Preserve this ADR filename to avoid broken external links while recording the audit correction transparently.
 
 ## Consequences
-Independent zero-bill illumination with peer-reviewed reproducibility in Lab 01 & `/twin/`.
+Public claims stay 100% aligned with verifiable field observations in `JUPAMU Vol. 1 No. 3` (`DOI 10.66031/jupamu.v1i3.297`), while `src/offgrid_pv_sizer.py` serves purely as a generic exploratory sizing simulator.

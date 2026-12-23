@@ -1,22 +1,10 @@
-"""IEEE 1366 reliability and live-line (PDKB) 20 kV preserved energy analyzer."""
+"""IEEE 1366 reliability analyzer for PT PLN 20 kV PDKB live-line maintenance (Window A standardized)."""
 
 import csv
-import math
 from pathlib import Path
 
-OFFICIAL_SIGNED_6M_TOTAL_KWH = 18143.197
-OFFICIAL_PDKB_JOB_COUNT = 347
-
-
-def compute_three_phase_energy_kwh(
-    line_voltage_kv: float,
-    line_current_a: float,
-    power_factor: float,
-    duration_hours: float,
-) -> float:
-    """Calculate preserved 3-phase energy via E_safe = sqrt(3) * V * I * cos(phi) * t."""
-    power_kw = math.sqrt(3.0) * line_voltage_kv * line_current_a * power_factor
-    return round(power_kw * duration_hours, 3)
+WINDOW_A_MONTHS = ("Jan 2024", "Mar 2024", "Apr 2024", "May 2024", "Jun 2024")
+DISCREPANCY_STATUS = "BELUM_TERBUKTI"
 
 
 def compute_saidi_reduction_pct(without_pdkb: float, with_pdkb: float) -> float:
@@ -37,35 +25,48 @@ def load_pdkb_ledger(csv_path: Path) -> list[dict]:
 
 
 def summarize_pdkb_performance(csv_path: Path) -> dict:
+    """Compute Window A (Jan + Mar-Jun, 5 complete baseline months) aggregate SAIDI and SAIFI reductions.
+
+    Methodology notes:
+    - February lacks a complete SAIDI baseline (saidi_without_pdkb_min is empty) and is excluded
+      from both SAIDI and SAIFI Window A aggregates so both indices use one uniform window.
+    - Cumulative kWh totals and operation counts remain marked BELUM_TERBUKTI until reconciled
+      against the signed physical internship ledger (90.000 kWh discrepancy between monthly CSV
+      rows and legacy hardcoded summary).
+    """
     rows = load_pdkb_ledger(csv_path)
-    saidi_drops = []
-    saifi_drops = []
-    row_kwh_sum = 0.0
+    window_a_rows = [
+        r for r in rows
+        if r["saidi_without_pdkb_min"].strip() and "?" not in r["saidi_with_pdkb_min"]
+    ]
 
-    for row in rows:
-        row_kwh_sum += float(row["energy_preserved_kwh"])
-        saifi_drops.append(
-            compute_saifi_reduction_pct(
-                float(row["saifi_without_pdkb_count"]),
-                float(row["saifi_with_pdkb_count"]),
-            )
-        )
-        wo_saidi = row["saidi_without_pdkb_min"].strip()
-        w_saidi = row["saidi_with_pdkb_min"].strip()
-        if wo_saidi and "?" not in w_saidi:
-            saidi_drops.append(compute_saidi_reduction_pct(float(wo_saidi), float(w_saidi)))
+    saidi_wo_sum = round(sum(float(r["saidi_without_pdkb_min"]) for r in window_a_rows), 2)
+    saidi_w_sum = round(sum(float(r["saidi_with_pdkb_min"]) for r in window_a_rows), 2)
+    saifi_wo_sum = round(sum(float(r["saifi_without_pdkb_count"]) for r in window_a_rows), 2)
+    saifi_w_sum = round(sum(float(r["saifi_with_pdkb_count"]) for r in window_a_rows), 2)
 
-    avg_saidi_drop = round(sum(saidi_drops) / len(saidi_drops), 2)
-    peak_saidi_drop = max(saidi_drops)
-    avg_saifi_drop = round(sum(saifi_drops) / len(saifi_drops), 2)
-    peak_saifi_drop = max(saifi_drops)
+    monthly_saidi_drops = [
+        compute_saidi_reduction_pct(float(r["saidi_without_pdkb_min"]), float(r["saidi_with_pdkb_min"]))
+        for r in window_a_rows
+    ]
+    monthly_saifi_drops = [
+        compute_saifi_reduction_pct(float(r["saifi_without_pdkb_count"]), float(r["saifi_with_pdkb_count"]))
+        for r in window_a_rows
+    ]
+
     return {
         "months_recorded": len(rows),
-        "pdkb_job_points": OFFICIAL_PDKB_JOB_COUNT,
-        "avg_saidi_reduction_pct": avg_saidi_drop,
-        "peak_saidi_reduction_pct": peak_saidi_drop,
-        "avg_saifi_reduction_pct": avg_saifi_drop,
-        "peak_saifi_reduction_pct": peak_saifi_drop,
-        "monthly_rows_kwh_sum": round(row_kwh_sum, 3),
-        "official_signed_6m_kwh": OFFICIAL_SIGNED_6M_TOTAL_KWH,
+        "window_a_months_count": len(window_a_rows),
+        "window_a_months": [r.get("month_2024") or r.get("month", "") for r in window_a_rows],
+        "excluded_incomplete_months": [r.get("month_2024") or r.get("month", "") for r in rows if r not in window_a_rows],
+        "window_a_saidi_without_sum_min": saidi_wo_sum,
+        "window_a_saidi_with_sum_min": saidi_w_sum,
+        "window_a_saidi_reduction_pct": compute_saidi_reduction_pct(saidi_wo_sum, saidi_w_sum),
+        "window_a_saifi_without_sum": saifi_wo_sum,
+        "window_a_saifi_with_sum": saifi_w_sum,
+        "window_a_saifi_reduction_pct": compute_saifi_reduction_pct(saifi_wo_sum, saifi_w_sum),
+        "peak_monthly_saidi_reduction_pct": max(monthly_saidi_drops),
+        "peak_monthly_saifi_reduction_pct": max(monthly_saifi_drops),
+        "cumulative_kwh_status": DISCREPANCY_STATUS,
+        "operation_count_status": DISCREPANCY_STATUS,
     }

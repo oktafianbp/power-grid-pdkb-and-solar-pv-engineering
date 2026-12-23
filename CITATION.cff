@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "20 kV Power Grid PDKB Reliability & 600 Wp Off-Grid Solar PV Suite"
+title: "20 kV Power Grid PDKB Reliability & Community Solar LED Study Suite"
 message: "If you reference this engineering architecture or verification suite, please cite this metadata."
 type: software
 authors:
@@ -10,4 +10,4 @@ repository-code: "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-eng
 url: "https://oktafianbp.github.io/projects/pln-20kv-pdkb/"
 date-released: "2026-12-21"
 license: "MIT"
-abstract: "IEEE 1366 reliability preservation modeling across 347 live-line 20 kV PDKB jobs (18,143.2 kWh preserved, ~15.78 tCO2e Scope-2 avoided) and JUPAMU 2026 peer-reviewed 600 Wp (6 x 100 Wp) off-grid LiFePO4 street lighting sizing (87.6% CAPEX reduction)."
+abstract: "IEEE 1366 reliability analysis for 20 kV live-line PDKB maintenance over Window A (Jan + Mar-Jun, 5 complete baseline months: -53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3 incidents), paired with an exploratory off-grid solar LED sizing calculator and co-authored JUPAMU 1(3) community-service lighting study."
