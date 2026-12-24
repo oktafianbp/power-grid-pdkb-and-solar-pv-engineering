@@ -16,4 +16,4 @@ The CSV ledger in `data/pln_20kv_pdkb_2024.csv` stores the anonymized monthly re
 - **Window A SAIFI Reduction:** `-68.4%` (`7.15` down to `2.26 interruptions/customer`, exact `-68.39%`)
 - **Safety Record:** `0` HSE/K3 incidents
 
-Cumulative preserved-energy totals and aggregate operation counts are explicitly flagged `BELUM_TERBUKTI` in CI and withheld from fixed public headline claims until reconciled page-by-page against the physical signed internship ledger.
+Cumulative preserved-energy totals and aggregate operation counts are explicitly flagged `UNVERIFIED_PENDING_LEDGER` in CI and withheld from fixed public headline claims until reconciled page-by-page against the physical signed internship ledger.

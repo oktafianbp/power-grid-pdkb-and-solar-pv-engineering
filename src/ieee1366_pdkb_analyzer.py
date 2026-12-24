@@ -4,7 +4,7 @@ import csv
 from pathlib import Path
 
 WINDOW_A_MONTHS = ("Jan 2024", "Mar 2024", "Apr 2024", "May 2024", "Jun 2024")
-DISCREPANCY_STATUS = "BELUM_TERBUKTI"
+DISCREPANCY_STATUS = "UNVERIFIED_PENDING_LEDGER"
 
 
 def compute_saidi_reduction_pct(without_pdkb: float, with_pdkb: float) -> float:
@@ -30,7 +30,7 @@ def summarize_pdkb_performance(csv_path: Path) -> dict:
     Methodology notes:
     - February lacks a complete SAIDI baseline (saidi_without_pdkb_min is empty) and is excluded
       from both SAIDI and SAIFI Window A aggregates so both indices use one uniform window.
-    - Cumulative kWh totals and operation counts remain marked BELUM_TERBUKTI until reconciled
+    - Cumulative kWh totals and operation counts remain marked UNVERIFIED_PENDING_LEDGER until reconciled
       against the signed physical internship ledger (90.000 kWh discrepancy between monthly CSV
       rows and legacy hardcoded summary).
     """

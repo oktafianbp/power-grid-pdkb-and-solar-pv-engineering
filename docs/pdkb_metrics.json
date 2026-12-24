@@ -7,7 +7,7 @@
   "window_a_saifi_with_sum": 2.26,
   "window_a_saifi_reduction_pct": 68.39,
   "network_scope": "Regional 20 kV Distribution Network (anonymized academic internship summary)",
-  "cumulative_kwh_status": "BELUM_TERBUKTI",
-  "operation_count_status": "BELUM_TERBUKTI",
+  "cumulative_kwh_status": "UNVERIFIED_PENDING_LEDGER",
+  "operation_count_status": "UNVERIFIED_PENDING_LEDGER",
   "hse_k3_incidents": 0
 }

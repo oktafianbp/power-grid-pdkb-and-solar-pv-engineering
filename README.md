@@ -33,7 +33,7 @@ This repository pairs two power-distribution studies with reproducible Python ve
 | **HSE/K3 & PEPARNAS XVII Standby** | **Field** | **`0` HSE/K3 incidents** and **`0` outages** on assigned 20 kV feeders |
 | **RTH Cingkrang Solar LED Field Study** | **Publication / Field** | 6 solar-powered LED points tested ~1 week; roughly `11 to 12 h` per night, shorter on overcast days (`JUPAMU 1(3)`, DOI `10.66031/jupamu.v1i3.297`) |
 | **Exploratory PV Sizer & 25k LCOE Lab** | **Simulation** | `src/offgrid_pv_sizer.py` and `notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb` provide generic parameterized simulations (separate from JUPAMU field hardware claims) |
-| **Cumulative kWh / Operation Counts** | **Withheld (`BELUM_TERBUKTI`)** | Withheld from fixed public headlines pending physical signed internship ledger page-by-page reconciliation |
+| **Cumulative kWh / Operation Counts** | **Withheld (`UNVERIFIED_PENDING_LEDGER`)** | Withheld from fixed public headlines pending physical signed internship ledger page-by-page reconciliation |
 
 ---
 
@@ -68,7 +68,7 @@ flowchart LR
 ## 5. Known Limitations & Audit Boundaries
 
 1. **February Baseline Quarantine:** `February` lacks a complete `saidi_without_pdkb_min` baseline in `data/pln_20kv_pdkb_2024.csv`. Rather than imputing missing outage minutes, `src/ieee1366_pdkb_analyzer.py` excludes `February` from both SAIDI and SAIFI so both indices report over the exact same 5-month **Window A**.
-2. **Withheld Unreconciled Totals (`BELUM_TERBUKTI`):** Cumulative preserved-energy kWh totals and aggregate operation counts are explicitly flagged `BELUM_TERBUKTI` in `docs/pdkb_metrics.json` and CI tests until reconciled directly against the physical signed internship report.
+2. **Withheld Unreconciled Totals (`UNVERIFIED_PENDING_LEDGER`):** Cumulative preserved-energy kWh totals and aggregate operation counts are explicitly flagged `UNVERIFIED_PENDING_LEDGER` in `docs/pdkb_metrics.json` and CI tests until reconciled directly against the physical signed internship report.
 3. **JUPAMU 1(3) Scope Boundary:** Because the published community-service paper contains conflicting unit hardware specs and compares against a manual solar kit rather than utility line extension, only the directly verified 6-point, ~1-week, `11 to 12 h/night` (shorter on overcast days) observation is reported as field evidence.
 
 ---
@@ -77,7 +77,7 @@ flowchart LR
 
 ### Tutorial (Quickstart)
 
-1. Run the deterministic verification suite locally:
+1. Run the verification suite locally:
    ```bash
    python -m unittest discover -s tests -v
    ```

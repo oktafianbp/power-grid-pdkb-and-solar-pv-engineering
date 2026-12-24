@@ -10,7 +10,7 @@ Historical PT PLN utility distribution operations tables included an incomplete 
 ## Decision
 1. Quarantine incomplete rows (`February`) explicitly in `src/ieee1366_pdkb_analyzer.py` so both SAIDI and SAIFI evaluate over the identical 5-month **Window A** (`January + March-June`).
 2. Enforce automated CI regression checks confirming Window A reductions of **`-53.4%` SAIDI** (`98.75 -> 45.97 min/customer`, `-53.45%` exact) and **`-68.4%` SAIFI** (`7.15 -> 2.26 interruptions/customer`, `-68.39%` exact) with `0` HSE/K3 incidents.
-3. Flag cumulative kWh totals and operation counts as `BELUM_TERBUKTI` until reconciled against the physical signed internship ledger.
+3. Flag cumulative kWh totals and operation counts as `UNVERIFIED_PENDING_LEDGER` until reconciled against the physical signed internship ledger.
 
 ## Alternatives Rejected
 - Silent mean-imputation of missing baseline rows or reporting mismatched SAIDI/SAIFI windows.
