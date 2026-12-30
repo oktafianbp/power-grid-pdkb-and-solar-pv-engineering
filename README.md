@@ -10,7 +10,7 @@
 [![Interactive Explorer](https://img.shields.io/badge/Interactive_Explorer-oktafianbp.github.io-0B5D4E)](https://oktafianbp.github.io/twin/)
 
 **Medium-Voltage Utility Reliability Analysis (Window A) & Co-Authored Community Solar LED Field Study**
-Author: **Oktafian Bayu Prakosa, S.T.** ([20 kV PDKB Case Study](https://oktafianbp.github.io/projects/pln-20kv-pdkb/) · [RTH Cingkrang Solar Case Study](https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/) · [2.5D Digital Twin (/twin/)](https://oktafianbp.github.io/twin/) · [Lab 01 Report](https://oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/) · [Retrospective ADRs](docs/adr/) · [LinkedIn](https://linkedin.com/in/oktafianbp))
+Author: **Oktafian Bayu Prakosa, S.T.** ([20 kV PDKB Case Study](https://oktafianbp.github.io/projects/pln-20kv-pdkb/) · [RTH Cingkrang Solar Case Study](https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/) · [3D PBR Digital Twin (/twin/)](https://oktafianbp.github.io/twin/) · [Lab 01 Report](https://oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/) · [Retrospective ADRs](docs/adr/) · [LinkedIn](https://linkedin.com/in/oktafianbp))
 References: **IEEE 1366** (`SAIDI/SAIFI`), **JUPAMU Vol. 1 No. 3 (May 2026)** DOI [`10.66031/jupamu.v1i3.297`](https://doi.org/10.66031/jupamu.v1i3.297)
 
 ---
