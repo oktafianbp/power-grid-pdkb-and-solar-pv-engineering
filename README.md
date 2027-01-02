@@ -92,7 +92,7 @@ flowchart LR
 
 * [`docs/20kv_switchgear_k3_sop_summary.md`](docs/20kv_switchgear_k3_sop_summary.md) · [`data/jupamu_600w_solar_sizing.csv`](data/jupamu_600w_solar_sizing.csv) · [`docs/colab_01_pdkb_pvlib_lcoe.svg`](docs/colab_01_pdkb_pvlib_lcoe.svg)
 * Live Case Studies: [PT PLN 20 kV PDKB](https://oktafianbp.github.io/projects/pln-20kv-pdkb/) · [RTH Cingkrang Solar Study](https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/)
-* [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md) · [GitLab Mirror](https://gitlab.com/oktafianbp)
+* [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md)
 
 ### Explanation
 
